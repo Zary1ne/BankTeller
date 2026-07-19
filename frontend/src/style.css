@@ -1,0 +1,353 @@
+/* ============================================
+   Zary1ne Bank · Global Design System
+   Apple-Inspired · Frosted Glass · Clean
+   ============================================ */
+
+:root {
+  /* Surface layers — Apple's signature grays */
+  --bg-deep: #e8e8ed;
+  --bg-primary: #f5f5f7;
+  --bg-secondary: #fafafa;
+  --bg-elevated: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.72);
+  --bg-card-hover: rgba(255, 255, 255, 0.88);
+  --bg-input: rgba(0, 0, 0, 0.03);
+  --bg-hover: rgba(0, 0, 0, 0.04);
+  --bg-active: rgba(0, 0, 0, 0.06);
+
+  /* Borders — barely there */
+  --border-hairline: rgba(0, 0, 0, 0.04);
+  --border-subtle: rgba(0, 0, 0, 0.06);
+  --border-default: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.12);
+  --border-accent: rgba(0, 122, 255, 0.3);
+
+  /* Text — Apple's typographic scale */
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --text-tertiary: #aeaeb2;
+  --text-muted: #c7c7cc;
+  --text-on-accent: #ffffff;
+
+  /* Accent — Apple Blue */
+  --accent: #007AFF;
+  --accent-deep: #0066d6;
+  --accent-glow: rgba(0, 122, 255, 0.18);
+  --accent-soft: rgba(0, 122, 255, 0.08);
+  --accent-subtle: rgba(0, 122, 255, 0.05);
+
+  /* Semantic — Apple system colors */
+  --green: #34C759;
+  --green-soft: rgba(52, 199, 89, 0.1);
+  --green-glow: rgba(52, 199, 89, 0.18);
+  --red: #FF3B30;
+  --red-soft: rgba(255, 59, 48, 0.08);
+  --red-glow: rgba(255, 59, 48, 0.18);
+  --amber: #FF9500;
+  --amber-soft: rgba(255, 149, 0, 0.08);
+  --violet: #AF52DE;
+  --violet-soft: rgba(175, 82, 222, 0.08);
+
+  /* Radii — Apple generous rounding */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-full: 9999px;
+
+  /* Shadows — Apple barely-there elevation */
+  --shadow-sm: 0 0.5px 1px rgba(0,0,0,0.03), 0 1px 3px rgba(0,0,0,0.04);
+  --shadow: 0 1px 2px rgba(0,0,0,0.03), 0 3px 8px rgba(0,0,0,0.05);
+  --shadow-lg: 0 2px 6px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.07);
+  --shadow-xl: 0 4px 12px rgba(0,0,0,0.05), 0 16px 48px rgba(0,0,0,0.09);
+  --shadow-glow: 0 0 32px var(--accent-glow);
+
+  /* Easing */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-spring: cubic-bezier(0.22, 1.1, 0.36, 1);
+  --duration-instant: 80ms;
+  --duration-fast: 160ms;
+  --duration: 240ms;
+  --duration-slow: 400ms;
+  --duration-glacial: 600ms;
+
+  /* Frosted material tokens */
+  --frost-thin: saturate(180%) blur(20px);
+  --frost-regular: saturate(180%) blur(40px);
+  --frost-thick: saturate(180%) blur(60px);
+}
+
+/* ==================== Reset ==================== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+               'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ==================== Background Atmosphere ==================== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 30% at 20% 5%, rgba(0,122,255,0.04), transparent 60%),
+    radial-gradient(ellipse 50% 25% at 80% 90%, rgba(175,82,222,0.03), transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#app { position: relative; z-index: 1; min-height: 100vh; }
+
+/* ==================== Scrollbar — Apple thin style ==================== */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.22); }
+
+/* ==================== Typography ==================== */
+a { color: var(--accent); text-decoration: none; transition: color var(--duration-fast); }
+a:hover { color: var(--accent-deep); }
+
+/* ==================== Selection ==================== */
+::selection { background: rgba(0,122,255,0.2); color: var(--text-primary); }
+
+/* ==================== Button System ==================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 20px;
+  border: none;
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+  font-weight: 520;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  transition: all var(--duration) var(--ease-out-expo);
+  outline: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active { transform: scale(0.965); }
+
+/* Primary — filled accent */
+.btn-primary {
+  background: var(--accent);
+  color: var(--text-on-accent);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 0 0 0 var(--accent-glow);
+}
+.btn-primary:hover {
+  background: #0070e9;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12), 0 0 0 6px var(--accent-glow);
+}
+
+/* Secondary — subtle fill */
+.btn-secondary {
+  background: var(--bg-active);
+  color: var(--text-primary);
+}
+.btn-secondary:hover {
+  background: rgba(0,0,0,0.08);
+}
+
+/* Danger */
+.btn-danger {
+  background: var(--red-soft);
+  color: var(--red);
+}
+.btn-danger:hover {
+  background: rgba(255, 59, 48, 0.15);
+  box-shadow: 0 0 0 4px var(--red-glow);
+}
+
+/* Success */
+.btn-success {
+  background: var(--green-soft);
+  color: var(--green);
+}
+.btn-success:hover {
+  background: rgba(52, 199, 89, 0.15);
+  box-shadow: 0 0 0 4px var(--green-glow);
+}
+
+/* Ghost */
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+.btn-ghost:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+/* Sizes */
+.btn-sm { padding: 6px 15px; font-size: 0.8125rem; gap: 5px; }
+.btn-lg { padding: 13px 28px; font-size: 0.9375rem; letter-spacing: -0.01em; }
+
+.btn:disabled { opacity: 0.35; pointer-events: none; }
+
+/* ==================== Input System ==================== */
+.input-group { display: flex; flex-direction: column; gap: 5px; }
+
+.input-label {
+  font-size: 0.75rem;
+  font-weight: 550;
+  color: var(--text-secondary);
+  letter-spacing: -0.002em;
+}
+
+.input-field {
+  width: 100%;
+  padding: 11px 15px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+  font-family: inherit;
+  letter-spacing: -0.005em;
+  transition: all var(--duration) var(--ease-out-expo);
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.input-field::placeholder { color: var(--text-muted); }
+
+.input-field:focus {
+  border-color: var(--accent);
+  background: var(--bg-elevated);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.input-field:hover:not(:focus):not(:disabled) {
+  border-color: var(--border-default);
+}
+
+/* Remove number input spinners */
+.input-field[type="number"]::-webkit-inner-spin-button,
+.input-field[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ==================== Card System ==================== */
+.card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  transition: all var(--duration) var(--ease-out-expo);
+}
+
+.card:hover {
+  box-shadow: var(--shadow);
+}
+
+.card-padded { padding: 24px; }
+
+/* Elevated card */
+.card-elevated {
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-lg);
+  border-color: transparent;
+}
+
+/* Frosted card */
+.card-frosted {
+  background: rgba(255,255,255,0.68);
+  backdrop-filter: var(--frost-regular);
+  -webkit-backdrop-filter: var(--frost-regular);
+  border-color: rgba(0,0,0,0.05);
+}
+
+/* ==================== Status Badges ==================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 11px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 550;
+  letter-spacing: -0.005em;
+  line-height: 1.5;
+}
+
+.badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.badge-green  { background: var(--green-soft);  color: var(--green);  }
+.badge-green::before  { background: var(--green);  box-shadow: 0 0 4px var(--green-glow);  }
+
+.badge-red    { background: var(--red-soft);    color: var(--red);    }
+.badge-red::before    { background: var(--red);    box-shadow: 0 0 4px var(--red-glow);    }
+
+.badge-amber  { background: var(--amber-soft);  color: var(--amber);  }
+.badge-amber::before  { background: var(--amber);  box-shadow: 0 0 4px rgba(255,149,0,0.25); }
+
+.badge-violet { background: var(--violet-soft); color: var(--violet); }
+.badge-violet::before { background: var(--violet); box-shadow: 0 0 4px rgba(175,82,222,0.25); }
+
+/* ==================== Transitions ==================== */
+.fade-enter-active, .fade-leave-active {
+  transition: opacity var(--duration) var(--ease-out-expo);
+}
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+
+.slide-up-enter-active {
+  transition: all var(--duration-slow) var(--ease-out-expo);
+}
+.slide-up-leave-active {
+  transition: all 140ms var(--ease-out-expo);
+}
+.slide-up-enter-from {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.slide-up-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+/* ==================== Utilities ==================== */
+.currency {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* ==================== Keyframes ==================== */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.65); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

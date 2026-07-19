@@ -1,0 +1,410 @@
+<svg viewBox="0 0 680 980" width="100%" xmlns="http://www.w3.org/2000/svg">
+<title>银行智能柜员系统业务流程图（详细分叉版）</title>
+<desc>包含登录验证、主功能菜单、六大业务分支（开户/存款/取款/转账/查询/AI助手）及其子流程的完整流程图，含多个判断分叉节点</desc>
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<style>
+text { font-family: sans-serif; fill: #444441; font-size: 13px; }
+.t  { font-size: 14px; font-weight: 500; fill: #444441; }
+.ts { font-size: 12px; fill: #888780; }
+.th { font-size: 13px; font-weight: 500; fill: #444441; }
+.tm { font-size: 11px; fill: #B4B2A9; }
+  .box     { rx: 8; ry: 8; fill: #F1EFE8; stroke: #B4B2A9; stroke-width: 0.5px; }
+  .box-go   { fill: #EEEDFE; stroke: #7F77DD; stroke-width: 0.5px; }
+  .box-r    { fill: #FCEBEB; stroke: #E24B4A; stroke-width: 0.5px; }
+  .box-g    { fill: #E6F1FB; stroke: #378ADD; stroke-width: 0.5px; }
+  .box-y    { fill: #FAEDDA; stroke: #BA7517; stroke-width: 0.5px; }
+  .box-t    { fill: #E1F5EE; stroke: #1D9E75; stroke-width: 0.5px; }
+  .startend { rx: 20; ry: 20; fill: #EEEDFE; stroke: #534AB7; stroke-width: 1px; }
+  .arr { stroke: #B4B2A9; stroke-width: 1; marker-end: url(#arr); fill: none; }
+  .arr-g { stroke: #888780; stroke-width: 1; marker-end: url(#arr-g); fill: none; }
+</style>
+
+<!-- 图标题 -->
+<text class="t" x="340" y="28" text-anchor="middle" font-size="15px">银行智能柜员系统 — 业务流程图</text>
+<text class="ts" x="340" y="46" text-anchor="middle">含多分支决策路径的完整业务流程</text>
+
+<!-- ===== 开始 ===== -->
+<rect class="startend" x="290" y="60" width="100" height="40"/>
+<text class="th" x="340" y="85" text-anchor="middle">开始</text>
+
+<!-- 开始→登录 -->
+<line class="arr" x1="340" y1="100" x2="340" y2="126"/>
+<polyline class="arr" points="334,120 340,126 346,120" fill="none" stroke="#B4B2A9" stroke-width="1"/>
+
+<!-- 登录 -->
+<rect class="box-g" x="280" y="128" width="120" height="44"/>
+<text class="th" x="340" y="150" text-anchor="middle">管理员登录</text>
+<text class="ts" x="340" y="168" text-anchor="middle">输入用户名+密码</text>
+
+<!-- 登录→验证判断 -->
+<line class="arr" x1="340" y1="172" x2="340" y2="198"/>
+<text class="tm" x="350" y="188" fill="#BA7517">验证中</text>
+
+<!-- 验证判断（圆形判断节点） -->
+<circle cx="340" cy="245" r="38" fill="#FAEDDA" stroke="#BA7517" stroke-width="0.5"/>
+<text class="th" x="340" y="241" text-anchor="middle" font-size="12px">验证</text>
+<text class="th" x="340" y="257" text-anchor="middle" font-size="12px">成功？</text>
+
+<!-- 失败分支 -->
+<line class="arr-g" x1="376" y1="245" x2="458" y2="245"/>
+<text class="ts" x="410" y="238" text-anchor="middle" fill="#A32D2D">失败</text>
+<rect class="box-r" x="460" y="224" width="96" height="44" rx="8"/>
+<text class="th" x="508" y="246" text-anchor="middle" font-size="12px">提示错误</text>
+<text class="ts" x="508" y="262" text-anchor="middle" font-size="11px">返回登录页</text>
+<!-- 失败→登录（回箭头） -->
+<path class="arr-g" d="M508,268 C508,290 400,290 370,175" fill="none"/>
+<text class="tm" x="440" y="282" fill="#888780">重新输入</text>
+
+<!-- 成功→主面板 -->
+<line class="arr" x1="340" y1="283" x2="340" y2="308"/>
+<text class="ts" x="350" y="300" fill="#639922">成功</text>
+
+<!-- 主面板 -->
+<rect class="box-go" x="280" y="310" width="120" height="44" rx="8"/>
+<text class="th" x="340" y="332" text-anchor="middle">系统主面板</text>
+<text class="ts" x="340" y="350" text-anchor="middle">选择业务功能</text>
+
+<!-- 主面板分叉：6条分支 -->
+<!-- 分支1：开户 -->
+<line class="arr" x1="220" y1="332" x2="106" y2="332"/>
+<text class="ts" x="160" y="325" fill="#534AB7">① 开户</text>
+<rect class="box-t" x="50" y="310" width="112" height="44" rx="8"/>
+<text class="th" x="106" y="332" text-anchor="middle" font-size="12px">开户流程</text>
+<text class="ts" x="106" y="350" text-anchor="middle" font-size="11px">填写信息→生成卡号</text>
+
+<!-- 分支2：存款 -->
+<line class="arr" x1="280" y1="354" x2="170" y2="432"/>
+<text class="ts" x="218" y="388" fill="#534AB7">② 存款</text>
+<rect class="box-g" x="156" y="434" width="112" height="44" rx="8"/>
+<text class="th" x="212" y="456" text-anchor="middle" font-size="12px">存款流程</text>
+<text class="ts" x="212" y="474" text-anchor="middle" font-size="11px">输入金额→确认</text>
+
+<!-- 分支3：取款 -->
+<line class="arr" x1="340" y1="354" x2="340" y2="398"/>
+<text class="ts" x="350" y="376" fill="#534AB7">③ 取款</text>
+<rect class="box-y" x="286" y="400" width="108" height="44" rx="8"/>
+<text class="th" x="340" y="422" text-anchor="middle" font-size="12px">取款流程</text>
+<text class="ts" x="340" y="440" text-anchor="middle" font-size="11px">输入金额→余额校验</text>
+
+<!-- 分支4：转账 -->
+<line class="arr" x1="400" y1="332" x2="514" y2="332"/>
+<text class="ts" x="460" y="325" fill="#534AB7">④ 转账</text>
+<rect class="box-r" x="470" y="310" width="112" height="44" rx="8"/>
+<text class="th" x="526" y="332" text-anchor="middle" font-size="12px">转账流程</text>
+<text class="ts" x="526" y="350" text-anchor="middle" font-size="11px">输入目标→输入金额</text>
+
+<!-- 分支5：查询 -->
+<line class="arr" x1="460" y1="354" x2="570" y2="432"/>
+<text class="ts" x="520" y="388" fill="#534AB7">⑤ 查询</text>
+<rect class="box-go" x="530" y="434" width="112" height="44" rx="8"/>
+<text class="th" x="586" y="456" text-anchor="middle" font-size="12px">查询流程</text>
+<text class="ts" x="586" y="474" text-anchor="middle" font-size="11px">选择方式→展示结果</text>
+
+<!-- 分支6：AI助手 -->
+<line class="arr" x1="420" y1="354" x2="630" y2="380" stroke-dasharray="4,3"/>
+<text class="ts" x="530" y="366" fill="#534AB7">⑥ AI助手</text>
+<rect class="box-go" x="628" y="380" width="112" height="44" rx="8"/>
+<text class="th" x="684" y="402" text-anchor="middle" font-size="12px">AI对话流程</text>
+<text class="ts" x="684" y="420" text-anchor="middle" font-size="11px">输入指令→解析执行</text>
+
+<!-- 退出系统 -->
+<rect class="box" x="200" y="354" width="80" height="38" rx="8"/>
+<text class="th" x="240" y="376" text-anchor="middle" font-size="12px">退出系统</text>
+<line class="arr" x1="240" y1="392" x2="240" y2="420"/>
+<rect class="startend" x="210" y="422" width="60" height="40" rx="20"/>
+<text class="th" x="240" y="447" text-anchor="middle" font-size="12px">结束</text>
+
+<!-- ===== 开户子流程 ===== -->
+<line class="arr" x1="106" y1="354" x2="106" y2="380"/>
+<rect class="box" x="62" y="382" width="88" height="38" rx="8"/>
+<text class="th" x="106" y="404" text-anchor="middle" font-size="12px">填写开户信息</text>
+
+<line class="arr" x1="106" y1="420" x2="106" y2="446"/>
+<circle cx="106" cy="468" r="24" fill="#FAEDDA" stroke="#BA7517" stroke-width="0.5"/>
+<text class="th" x="106" y="464" text-anchor="middle" font-size="11px">信息</text>
+<text class="th" x="106" y="478" text-anchor="middle" font-size="11px">合法？</text>
+
+<!-- 不合法 -->
+<line class="arr-g" x1="130" y1="468" x2="184" y2="468"/>
+<text class="ts" x="154" y="461" fill="#A32D2D">否</text>
+<rect class="box-r" x="186" y="447" width="76" height="38" rx="8"/>
+<text class="th" x="224" y="469" text-anchor="middle" font-size="11px">提示错误</text>
+<line class="arr-g" x1="186" y1="466" x2="152" y2="466" marker-end="url(#arr-g)"/>
+
+<!-- 合法→生成卡号 -->
+<line class="arr" x1="106" y1="492" x2="106" y2="518"/>
+<text class="ts" x="116" y="510" fill="#639922">是</text>
+<rect class="box-t" x="62" y="520" width="88" height="38" rx="8"/>
+<text class="th" x="106" y="542" text-anchor="middle" font-size="12px">生成账号</text>
+<text class="ts" x="106" y="556" text-anchor="middle" font-size="11px">Luhn算法</text>
+
+<line class="arr" x1="106" y1="558" x2="106" y2="584"/>
+<circle cx="106" cy="606" r="24" fill="#FAEDDA" stroke="#BA7517" stroke-width="0.5"/>
+<text class="th" x="106" y="602" text-anchor="middle" font-size="11px">写入</text>
+<text class="th" x="106" y="616" text-anchor="middle" font-size="11px">成功？</text>
+
+<!-- 写入失败 -->
+<line class="arr-g" x1="130" y1="606" x2="190" y2="606"/>
+<text class="ts" x="158" y="599" fill="#A32D2D">失败</text>
+<rect class="box-r" x="192" y="585" width="76" height="38" rx="8"/>
+<text class="th" x="230" y="607" text-anchor="middle" font-size="11px">提示失败</text>
+<line class="arr-g" x1="192" y1="604" x2="156" y2="604" marker-end="url(#arr-g)"/>
+
+<!-- 写入成功→返回主面板 -->
+<line class="arr" x1="106" y1="630" x2="106" y2="660"/>
+<text class="ts" x="116" y="652" fill="#639922">成功</text>
+<rect class="box-t" x="62" y="662" width="88" height="38" rx="8"/>
+<text class="th" x="106" y="684" text-anchor="middle" font-size="12px">开户成功</text>
+<text class="ts" x="106" y="698" text-anchor="middle" font-size="11px">返回主面板</text>
+<line class="arr" x1="106" y1="700" x2="106" y2="720"/>
+<line class="arr" x1="106" y1="720" x2="280" y2="720"/>
+<line class="arr" x1="280" y1="720" x2="280" y2="354"/>
+<text class="tm" x="180" y="710" fill="#888780">继续操作</text>
+
+<!-- ===== 存款子流程 ===== -->
+<line class="arr" x1="212" y1="478" x2="212" y2="504"/>
+<rect class="box" x="168" y="506" width="88" height="38" rx="8"/>
+<text class="th" x="212" y="528" text-anchor="middle" font-size="12px">输入存款金额</text>
+
+<line class="arr" x1="212" y1="544" x2="212" y2="570"/>
+<circle cx="212" cy="592" r="24" fill="#FAEDDA" stroke="#BA7517" stroke-width="0.5"/>
+<text class="th" x="212" y="588" text-anchor="middle" font-size="11px">金额</text>
+<text class="th" x="212" y="602" text-anchor="middle" font-size="11px">合法？</text>
+
+<line class="arr-g" x1="236" y1="592" x2="290" y2="592"/>
+<text class="ts" x="262" y="585" fill="#A32D2D">否</text>
+<rect class="box-r" x="292" y="571" width="76" height="38" rx="8"/>
+<text class="th" x="330" y="593" text-anchor="middle" font-size="11px">提示错误</text>
+<line class="arr-g" x1="292" y1="590" x2="256" y2="590" marker-end="url(#arr-g)"/>
+
+<line class="arr" x1="212" y1="616" x2="212" y2="642"/>
+<text class="ts" x="222" y="634" fill="#639922">是</text>
+<circle cx="212" cy="664" r="24" fill="#FAEDDA" stroke="#BA7517" stroke-width="0.5"/>
+<text class="th" x="212" y="660" text-anchor="middle" font-size="11px">≥5000</text>
+<text class="th" x="212" y="674" text-anchor="middle" font-size="11px">元？</text>
+
+<!-- 不大额 -->
+<line class="arr" x1="188" y1="664" x2="134" y2="664"/>
+<text class="ts" x="158" y="657" fill="#639922">否</text>
+<rect class="box-g" x="60" y="643" width="76" height="38" rx="8"/>
+<text class="th" x="98" y="665" text-anchor="middle" font-size="11px">直接执行</text>
+
+<!-- 大额→安全确认 -->
+<line class="arr" x1="236" y1="664" x2="290" y2="664"/>
+<text class="ts" x="262" y="657" fill="#A32D2D">是</text>
+<rect class="box-y" x="292" y="643" width="88" height="38" rx="8"/>
+<text class="th" x="336" y="665" text-anchor="middle" font-size="11px">安全确认</text>
+<text class="ts" x="336" y="679" text-anchor="middle" font-size="11px">输入管理员密码</text>
+
+<!-- 密码验证判断 -->
+<line class="arr" x1="336" y1="681" x2="336" y2="707"/>
+<circle cx="336" cy="729" r="24" fill="#FAEDDA" stroke="#BA7517" stroke-width="0.5"/>
+<text class="th" x="336" y="725" text-anchor="middle" font-size="11px">密码</text>
+<text class="th" x="336" y="739" text-anchor="middle" font-size="11px">正确？</text>
+
+<!-- 密码错误 -->
+<line class="arr-g" x1="360" y1="729" x2="414" y2="729"/>
+<text class="ts" x="386" y="722" fill="#A32D2D">错误</text>
+<rect class="box-r" x="416" y="708" width="76" height="38" rx="8"/>
+<text class="th" x="454" y="730" text-anchor="middle" font-size="11px">提示错误</text>
+<line class="arr-g" x1="416" y1="727" x2="380" y2="727" marker-end="url(#arr-g)"/>
+
+<!-- 密码正确→执行 -->
+<line class="arr" x1="336" y1="753" x2="336" y2="779"/>
+<text class="ts" x="346" y="771" fill="#639922">正确</text>
+<rect class="box-g" x="292" y="781" width="88" height="38" rx="8"/>
+<text class="th" x="336" y="803" text-anchor="middle" font-size="11px">执行存款</text>
+
+<!-- 执行结果判断 -->
+<line class="arr" x1="292" y1="819" x2="212" y2="819"/>
+<line class="arr" x1="212" y1="819" x2="212" y2="845"/>
+<circle cx="212" cy="867" r="24" fill="#FAEDDA" stroke="#BA7517" stroke-width="0.5"/>
+<text class="th" x="212" y="863" text-anchor="middle" font-size="11px">执行</text>
+<text class="th" x="212" y="877" text-anchor="middle" font-size="11px">成功？</text>
+
+<!-- 执行失败 -->
+<line class="arr-g" x1="236" y1="867" x2="290" y2="867"/>
+<text class="ts" x="262" y="860" fill="#A32D2D">失败</text>
+<rect class="box-r" x="292" y="846" width="76" height="38" rx="8"/>
+<text class="th" x="330" y="868" text-anchor="middle" font-size="11px">提示失败</text>
+<line class="arr-g" x1="292" y1="865" x2="256" y2="865" marker-end="url(#arr-g)"/>
+
+<!-- 执行成功→返回 -->
+<line class="arr" x1="212" y1="891" x2="212" y2="910"/>
+<text class="ts" x="222" y="903" fill="#639922">成功</text>
+<rect class="box-t" x="168" y="912" width="88" height="38" rx="8"/>
+<text class="th" x="212" y="934" text-anchor="middle" font-size="12px">存款成功</text>
+<text class="ts" x="212" y="948" text-anchor="middle" font-size="11px">返回主面板</text>
+<line class="arr" x1="212" y1="950" x2="212" y2="720"/>
+<line class="arr" x1="212" y1="720" x2="280" y2="720"/>
+<line class="arr" x1="280" y1="720" x2="280" y2="354"/>
+
+<!-- ===== 取款子流程 ===== -->
+<line class="arr" x1="340" y1="444" x2="340" y2="470"/>
+<circle cx="340" cy="492" r="24" fill="#FAEDDA" stroke="#BA7517" stroke-width="0.5"/>
+<text class="th" x="340" y="488" text-anchor="middle" font-size="11px">余额</text>
+<text class="th" x="340" y="502" text-anchor="middle" font-size="11px">充足？</text>
+
+<line class="arr-g" x1="364" y1="492" x2="418" y2="492"/>
+<text class="ts" x="390" y="485" fill="#A32D2D">否</text>
+<rect class="box-r" x="420" y="471" width="76" height="38" rx="8"/>
+<text class="th" x="458" y="493" text-anchor="middle" font-size="11px">提示余额不足</text>
+<line class="arr-g" x1="420" y1="490" x2="384" y2="490" marker-end="url(#arr-g)"/>
+
+<line class="arr" x1="340" y1="516" x2="340" y2="542"/>
+<text class="ts" x="350" y="534" fill="#639922">是</text>
+<circle cx="340" cy="564" r="24" fill="#FAEDDA" stroke="#BA7517" stroke-width="0.5"/>
+<text class="th" x="340" y="560" text-anchor="middle" font-size="11px">≥5000</text>
+<text class="th" x="340" y="574" text-anchor="middle" font-size="11px">元？</text>
+
+<text class="tm" x="410" y="620" fill="#888780">后续流程与存款类似</text>
+<text class="tm" x="410" y="636" fill="#888780">（大额确认→执行→返回）</text>
+<line class="arr" x1="340" y1="670" x2="340" y2="720"/>
+<line class="arr" x1="340" y1="720" x2="280" y2="720"/>
+<line class="arr" x1="280" y1="720" x2="280" y2="354"/>
+
+<!-- ===== 转账子流程 ===== -->
+<line class="arr" x1="526" y1="354" x2="526" y2="380"/>
+<rect class="box" x="482" y="382" width="88" height="38" rx="8"/>
+<text class="th" x="526" y="404" text-anchor="middle" font-size="12px">输入目标账户</text>
+
+<line class="arr" x1="526" y1="420" x2="526" y2="446"/>
+<circle cx="526" cy="468" r="24" fill="#FAEDDA" stroke="#BA7517" stroke-width="0.5"/>
+<text class="th" x="526" y="464" text-anchor="middle" font-size="11px">目标</text>
+<text class="th" x="526" y="478" text-anchor="middle" font-size="11px">存在？</text>
+
+<line class="arr-g" x1="550" y1="468" x2="604" y2="468"/>
+<text class="ts" x="576" y="461" fill="#A32D2D">否</text>
+<rect class="box-r" x="606" y="447" width="76" height="38" rx="8"/>
+<text class="th" x="644" y="469" text-anchor="middle" font-size="11px">提示账户不存在</text>
+<line class="arr-g" x1="606" y1="466" x2="570" y2="466" marker-end="url(#arr-g)"/>
+
+<line class="arr" x1="526" y1="492" x2="526" y2="518"/>
+<text class="ts" x="536" y="510" fill="#639922">是</text>
+<rect class="box" x="482" y="520" width="88" height="38" rx="8"/>
+<text class="th" x="526" y="542" text-anchor="middle" font-size="12px">输入转账金额</text>
+
+<line class="arr" x1="526" y1="558" x2="526" y2="584"/>
+<circle cx="526" cy="606" r="24" fill="#FAEDDA" stroke="#BA7517" stroke-width="0.5"/>
+<text class="th" x="526" y="602" text-anchor="middle" font-size="10px">金额合法</text>
+<text class="th" x="526" y="616" text-anchor="middle" font-size="10px">&amp;余额充足？</text>
+
+<line class="arr-g" x1="550" y1="606" x2="604" y2="606"/>
+<text class="ts" x="576" y="599" fill="#A32D2D">否</text>
+<rect class="box-r" x="606" y="585" width="76" height="38" rx="8"/>
+<text class="th" x="644" y="607" text-anchor="middle" font-size="11px">提示错误</text>
+<line class="arr-g" x1="606" y1="604" x2="570" y2="604" marker-end="url(#arr-g)"/>
+
+<line class="arr" x1="526" y1="630" x2="526" y2="656"/>
+<text class="ts" x="536" y="648" fill="#639922">是</text>
+<circle cx="526" cy="678" r="24" fill="#FAEDDA" stroke="#BA7517" stroke-width="0.5"/>
+<text class="th" x="526" y="674" text-anchor="middle" font-size="11px">≥5000</text>
+<text class="th" x="526" y="688" text-anchor="middle" font-size="11px">元？</text>
+
+<text class="tm" x="560" y="730" fill="#888780">后续：安全确认→执行</text>
+<text class="tm" x="560" y="746" fill="#888780">→写入双条记录→返回</text>
+<line class="arr" x1="526" y1="690" x2="526" y2="760"/>
+<line class="arr" x1="526" y1="760" x2="280" y2="760"/>
+<line class="arr" x1="280" y1="760" x2="280" y2="354"/>
+
+<!-- ===== 查询子流程 ===== -->
+<line class="arr" x1="586" y1="478" x2="586" y2="504"/>
+<rect class="box" x="542" y="506" width="88" height="38" rx="8"/>
+<text class="th" x="586" y="528" text-anchor="middle" font-size="12px">选择查询方式</text>
+<text class="ts" x="586" y="542" text-anchor="middle" font-size="11px">账户/交易/统计</text>
+
+<line class="arr" x1="586" y1="544" x2="586" y2="570"/>
+<circle cx="586" cy="592" r="24" fill="#FAEDDA" stroke="#BA7517" stroke-width="0.5"/>
+<text class="th" x="586" y="588" text-anchor="middle" font-size="10px">查询</text>
+<text class="th" x="586" y="602" text-anchor="middle" font-size="10px">方式？</text>
+
+<!-- 三路分支：账户查询 / 交易查询 / 统计查询 -->
+<line class="arr" x1="562" y1="592" x2="510" y2="640"/>
+<text class="ts" x="528" y="612" fill="#534AB7">账户</text>
+<rect class="box-g" x="470" y="642" width="76" height="38" rx="8"/>
+<text class="th" x="508" y="664" text-anchor="middle" font-size="11px">查询账户信息</text>
+
+<line class="arr" x1="586" y1="616" x2="586" y2="640"/>
+<text class="ts" x="596" y="628" fill="#534AB7">交易</text>
+<rect class="box-g" x="542" y="642" width="76" height="38" rx="8"/>
+<text class="th" x="580" y="664" text-anchor="middle" font-size="11px">查询交易记录</text>
+
+<line class="arr" x1="610" y1="592" x2="662" y2="640"/>
+<text class="ts" x="640" y="612" fill="#534AB7">统计</text>
+<rect class="box-g" x="634" y="642" width="76" height="38" rx="8"/>
+<text class="th" x="672" y="664" text-anchor="middle" font-size="11px">查询统计信息</text>
+
+<!-- 三路汇合→展示结果 -->
+<line class="arr" x1="508" y1="680" x2="580" y2="720"/>
+<line class="arr" x1="580" y1="680" x2="580" y2="720"/>
+<line class="arr" x1="672" y1="680" x2="600" y2="720"/>
+<rect class="box-t" x="560" y="722" width="88" height="38" rx="8"/>
+<text class="th" x="604" y="744" text-anchor="middle" font-size="12px">展示查询结果</text>
+<line class="arr" x1="604" y1="760" x2="604" y2="780"/>
+<line class="arr" x1="604" y1="780" x2="280" y2="780"/>
+<line class="arr" x1="280" y1="780" x2="280" y2="354"/>
+
+<!-- ===== AI对话子流程 ===== -->
+<line class="arr" x1="684" y1="424" x2="684" y2="450"/>
+<rect class="box" x="640" y="452" width="88" height="38" rx="8"/>
+<text class="th" x="684" y="474" text-anchor="middle" font-size="12px">输入自然语言指令</text>
+
+<line class="arr" x1="684" y1="490" x2="684" y2="516"/>
+<circle cx="684" cy="538" r="24" fill="#FAEDDA" stroke="#BA7517" stroke-width="0.5"/>
+<text class="th" x="684" y="534" text-anchor="middle" font-size="10px">规则引擎</text>
+<text class="th" x="684" y="548" text-anchor="middle" font-size="10px">匹配？</text>
+
+<line class="arr" x1="660" y1="538" x2="606" y2="538"/>
+<text class="ts" x="630" y="531" fill="#639922">是</text>
+<rect class="box-go" x="560" y="517" width="76" height="38" rx="8"/>
+<text class="th" x="598" y="539" text-anchor="middle" font-size="11px">直接执行命令</text>
+
+<line class="arr" x1="708" y1="538" x2="754" y2="538"/>
+<text class="ts" x="728" y="531" fill="#A32D2D">否</text>
+<rect class="box-y" x="756" y="517" width="88" height="38" rx="8"/>
+<text class="th" x="800" y="539" text-anchor="middle" font-size="11px">Ollama大模型解析</text>
+
+<line class="arr" x1="800" y1="555" x2="800" y2="581"/>
+<circle cx="800" cy="603" r="24" fill="#FAEDDA" stroke="#BA7517" stroke-width="0.5"/>
+<text class="th" x="800" y="599" text-anchor="middle" font-size="10px">解析</text>
+<text class="th" x="800" y="613" text-anchor="middle" font-size="10px">成功？</text>
+
+<line class="arr-g" x1="824" y1="603" x2="878" y2="603"/>
+<text class="ts" x="850" y="596" fill="#A32D2D">失败</text>
+<rect class="box-r" x="880" y="582" width="76" height="38" rx="8"/>
+<text class="th" x="918" y="604" text-anchor="middle" font-size="11px">提示无法理解</text>
+<line class="arr-g" x1="880" y1="601" x2="844" y2="601" marker-end="url(#arr-g)"/>
+
+<line class="arr" x1="800" y1="627" x2="800" y2="653"/>
+<text class="ts" x="810" y="645" fill="#639922">成功</text>
+<rect class="box-go" x="756" y="655" width="88" height="38" rx="8"/>
+<text class="th" x="800" y="677" text-anchor="middle" font-size="11px">执行解析后的命令</text>
+
+<line class="arr" x1="598" y1="555" x2="598" y2="720"/>
+<line class="arr" x1="800" y1="693" x2="680" y2="720"/>
+<rect class="box-t" x="636" y="722" width="88" height="38" rx="8"/>
+<text class="th" x="680" y="744" text-anchor="middle" font-size="12px">返回执行结果</text>
+<line class="arr" x1="680" y1="760" x2="680" y2="780"/>
+<line class="arr" x1="680" y1="780" x2="280" y2="780"/>
+<line class="arr" x1="280" y1="780" x2="280" y2="354"/>
+
+<!-- 图例 -->
+<rect class="box" x="50" y="800" width="140" height="90" rx="8" opacity="0.5"/>
+<text class="th" x="120" y="818" text-anchor="middle" font-size="12px">图例</text>
+<rect class="box-g" x="58" y="824" width="16" height="16" rx="4"/>
+<text class="ts" x="80" y="836" font-size="11px">处理节点</text>
+<circle cx="66" cy="848" r="8" fill="#FAEDDA" stroke="#BA7517" stroke-width="0.5"/>
+<text class="ts" x="80" y="852" font-size="11px">判断节点</text>
+<line class="arr" x1="58" y1="864" x2="74" y2="864"/>
+<text class="ts" x="80" y="868" font-size="11px">流程方向</text>
+<line class="arr-g" x1="58" y1="880" x2="74" y2="880" stroke="#888780"/>
+<text class="ts" x="80" y="884" font-size="11px">回流/失败</text>
+
+</svg>
