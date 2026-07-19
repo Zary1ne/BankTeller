@@ -1,0 +1,35 @@
+# 前端依赖（绝对不能上传！）
+node_modules/
+dist/
+.vite/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# IDE 配置
+.idea/
+.vscode/
+
+# 课程设计草稿文件（整个文件夹）
+其他文件/
+
+# 根目录下的草稿文件（如果有）
+*.md
+*.docx
+*.pptx
+*.pdf
+*.svg
+*.html
+*.vsdx
+*.xlsx
+*.txt
+
+# 但保留 README.md
+!README.md
+
+# 环境变量
+.env
+.env.local
+
+workbuddy/
